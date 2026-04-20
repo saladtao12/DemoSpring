@@ -48,13 +48,13 @@ public class ProductController {
             product.setPrice(productDetails.getPrice());
             product.setQuantity(productDetails.getQuantity());
             product.setDescription(productDetails.getDescription());
-            
+
             // Check if category update is requested
             if (productDetails.getCategory() != null && productDetails.getCategory().getId() != null) {
                 categoryService.findById(productDetails.getCategory().getId())
                         .ifPresent(product::setCategory);
             }
-            
+
             return ResponseEntity.ok(productService.save(product));
         }).orElse(ResponseEntity.notFound().build());
     }
