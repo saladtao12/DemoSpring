@@ -1,35 +1,37 @@
 package com.demo1.demo1.service.impl;
 
 import com.demo1.demo1.entity.Category;
-import com.demo1.demo1.service.CategorySevice;
+import com.demo1.demo1.repository.CategoryRepository;
+import com.demo1.demo1.service.CategoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
+public class CategoryServiceImpl implements CategoryService {
 
-public class CategoryServiceImpl implements CategorySevice {
+    private final CategoryRepository categoryRepository;
 
-    private final CategorySevice categorySevice;
     @Override
     public List<Category> findAll() {
-      return categorySevice.findAll();
+        return categoryRepository.findAll();
     }
 
     @Override
     public Optional<Category> findById(Integer id) {
-        return categorySevice.findById(id);
+        return categoryRepository.findById(id);
     }
 
     @Override
     public Category save(Category category) {
-        return  category.save(category);
+        return categoryRepository.save(category);
     }
 
     @Override
     public void deleteById(Integer id) {
-         categorySevice.deleteById(id);
+        categoryRepository.deleteById(id);
     }
 }
